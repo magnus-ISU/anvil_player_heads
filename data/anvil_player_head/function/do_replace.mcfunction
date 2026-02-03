@@ -1,8 +1,5 @@
 # Replace the head with one that has the profile set
-
-tellraw @s {"text":"[Debug] === do_replace ENTERED ===","color":"gold"}
-tellraw @s [{"text":"[Debug] current_slot: ","color":"yellow"},{"score":{"name":"#current_slot","objective":"anvil_player_head"}}]
-tellraw @s [{"text":"[Debug] player_name: ","color":"yellow"},{"nbt":"player_name","storage":"anvil_player_head:temp"}]
+# Uses #current_slot scoreboard and storage anvil_player_head:temp player_name
 
 # Call the appropriate slot replacer based on scoreboard
 execute if score #current_slot anvil_player_head matches 0 run function anvil_player_head:replace/slot0 with storage anvil_player_head:temp
@@ -42,5 +39,3 @@ execute if score #current_slot anvil_player_head matches 33 run function anvil_p
 execute if score #current_slot anvil_player_head matches 34 run function anvil_player_head:replace/slot34 with storage anvil_player_head:temp
 execute if score #current_slot anvil_player_head matches 35 run function anvil_player_head:replace/slot35 with storage anvil_player_head:temp
 execute if score #current_slot anvil_player_head matches 40 run function anvil_player_head:replace/slot40 with storage anvil_player_head:temp
-
-tellraw @s {"text":"[Debug] === do_replace END ===","color":"gold"}
